@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retrieval Routines — Evidence-Based Worksheets for Elementary Classrooms</title>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #1a1a2e;
+            --paper: #faf9f6;
+            --warm: #f5f0e8;
+            --accent: #2d6a4f;
+            --accent-light: #d8f3dc;
+            --accent-hover: #1b4332;
+            --science: #264653;
+            --science-light: #e0f0f5;
+            --math: #7f4f24;
+            --math-light: #f5ebe0;
+            --border: #e0ddd5;
+            --muted: #6b6b7b;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--paper);
+            color: var(--ink);
+            line-height: 1.6;
+        }
+
+        /* ---- HEADER ---- */
+        header {
+            background: var(--ink);
+            color: var(--paper);
+            padding: 3rem 2rem 2.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 20px,
+                rgba(255,255,255,0.015) 20px,
+                rgba(255,255,255,0.015) 40px
+            );
+        }
+
+        header h1 {
+            font-family: 'Source Serif 4', serif;
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+            position: relative;
+        }
+
+        header h1 span {
+            color: var(--accent-light);
+        }
+
+        header p.tagline {
+            font-size: 1.05rem;
+            color: rgba(250,249,246,0.7);
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* ---- NAV TABS ---- */
+        .tab-bar {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 1.5rem 2rem 0;
+            border-bottom: 1px solid var(--border);
+            background: var(--warm);
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            padding: 0.7rem 1.6rem;
+            border: none;
+            background: none;
+            color: var(--muted);
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s;
+            margin-bottom: -1px;
+        }
+
+        .tab-btn:hover { color: var(--ink); }
+        .tab-btn.active {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+        }
+
+        /* ---- MAIN ---- */
+        main {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+        }
+
+        .grade-section {
+            display: none;
+        }
+        .grade-section.active {
+            display: block;
+        }
+
+        .grade-header {
+            font-family: 'Source Serif 4', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 1rem 0 0.3rem;
+            letter-spacing: -0.01em;
+        }
+
+        .grade-desc {
+            color: var(--muted);
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+        }
+
+        /* ---- SUBJECT BLOCKS ---- */
+        .subject-block {
+            margin-bottom: 2.5rem;
+        }
+
+        .subject-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 0.35rem 0.9rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+        }
+
+        .subject-label.science {
+            background: var(--science-light);
+            color: var(--science);
+        }
+
+        .subject-label.math {
+            background: var(--math-light);
+            color: var(--math);
+        }
+
+        .subject-label .icon {
+            font-size: 1rem;
+        }
+
+        /* ---- FILE LIST ---- */
+        .file-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .file-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.85rem 1.1rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: #fff;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .file-item:hover {
+            border-color: var(--accent);
+            box-shadow: 0 2px 8px rgba(45,106,79,0.08);
+        }
+
+        .file-info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            min-width: 0;
+        }
+
+        .file-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .file-icon.science {
+            background: var(--science-light);
+            color: var(--science);
+        }
+
+        .file-icon.math {
+            background: var(--math-light);
+            color: var(--math);
+        }
+
+        .file-name {
+            font-weight: 500;
+            font-size: 0.95rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .file-meta {
+            color: var(--muted);
+            font-size: 0.8rem;
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.45rem 1rem;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--accent);
+            background: var(--accent-light);
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+
+        .download-btn:hover {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .download-btn svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        /* ---- EMPTY STATE ---- */
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--muted);
+            border: 2px dashed var(--border);
+            border-radius: 10px;
+            margin-top: 0.5rem;
+        }
+
+        .empty-state p {
+            font-size: 0.95rem;
+        }
+
+        /* ---- ABOUT SECTION ---- */
+        .about-bar {
+            background: var(--warm);
+            border-top: 1px solid var(--border);
+            padding: 2.5rem 2rem;
+            text-align: center;
+        }
+
+        .about-bar h2 {
+            font-family: 'Source Serif 4', serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .about-bar p {
+            max-width: 620px;
+            margin: 0 auto;
+            color: var(--muted);
+            font-size: 0.92rem;
+            line-height: 1.7;
+        }
+
+        /* ---- FOOTER ---- */
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.8rem;
+            color: var(--muted);
+            border-top: 1px solid var(--border);
+        }
+
+        /* ---- RESPONSIVE ---- */
+        @media (max-width: 600px) {
+            header { padding: 2rem 1.2rem 1.8rem; }
+            .file-item { flex-direction: column; align-items: flex-start; gap: 0.7rem; }
+            .download-btn { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Retrieval <span>Routines</span></h1>
+    <p class="tagline">Free, research-backed retrieval practice worksheets for elementary classrooms — Grades 1 through 5</p>
+</header>
+
+<nav class="tab-bar">
+    <button class="tab-btn active" onclick="showGrade(1)">Grade 1</button>
+    <button class="tab-btn" onclick="showGrade(2)">Grade 2</button>
+    <button class="tab-btn" onclick="showGrade(3)">Grade 3</button>
+    <button class="tab-btn" onclick="showGrade(4)">Grade 4</button>
+    <button class="tab-btn" onclick="showGrade(5)">Grade 5</button>
+</nav>
+
+<main>
+    <!-- GRADE 1 -->
+    <section class="grade-section active" id="grade-1">
+        <h2 class="grade-header">Grade 1</h2>
+        <p class="grade-desc">Low-effort retrieval activities aligned to standard Grade 1 curriculum.</p>
+
+        <div class="subject-block">
+            <div class="subject-label science"><span class="icon">🔬</span> Science</div>
+            <ul class="file-list">
+                <!-- 
+                    TO ADD A FILE: Copy the block below, paste it here, and update:
+                    1. The file name text
+                    2. The file description/topic
+                    3. The href="worksheets/grade1/..." path to your PDF
+                -->
+                <li class="file-item">
+                    <div class="file-info">
+                        <div class="file-icon science">PDF</div>
+                        <div>
+                            <div class="file-name">Living vs. Nonliving Things</div>
+                            <div class="file-meta">Retrieval worksheet — classify and recall</div>
+                        </div>
+                    </div>
+                    <a class="download-btn" href="worksheets/grade1/science-living-nonliving.pdf" download>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        Download
+                    </a>
+                </li>
+                <!-- ADD MORE SCIENCE FILES HERE -->
+            </ul>
+        </div>
+
+        <div class="subject-block">
+            <div class="subject-label math"><span class="icon">📐</span> Math</div>
+            <ul class="file-list">
+                <li class="file-item">
+                    <div class="file-info">
+                        <div class="file-icon math">PDF</div>
+                        <div>
+                            <div class="file-name">Addition & Subtraction within 20</div>
+                            <div class="file-meta">Retrieval worksheet — recall basic facts</div>
+                        </div>
+                    </div>
+                    <a class="download-btn" href="worksheets/grade1/math-add-subtract-20.pdf" download>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        Download
+                    </a>
+                </li>
+                <!-- ADD MORE MATH FILES HERE -->
+            </ul>
+        </div>
+    </section>
+
+    <!-- GRADE 2 -->
+    <section class="grade-section" id="grade-2">
+        <h2 class="grade-header">Grade 2</h2>
+        <p class="grade-desc">Low-effort retrieval activities aligned to standard Grade 2 curriculum.</p>
+
+        <div class="subject-block">
+            <div class="subject-label science"><span class="icon">🔬</span> Science</div>
+            <ul class="file-list">
+                <li class="file-item">
+                    <div class="file-info">
+                        <div class="file-icon science">PDF</div>
+                        <div>
+                            <div class="file-name">States of Matter</div>
+                            <div class="file-meta">Retrieval worksheet — identify and recall</div>
+                        </div>
+                    </div>
+                    <a class="download-btn" href="worksheets/grade2/science-states-of-matter.pdf" download>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        Download
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="subject-block">
+            <div class="subject-label math"><span class="icon">📐</span> Math</div>
+            <ul class="file-list">
+                <li class="file-item">
+                    <div class="file-info">
+                        <div class="file-icon math">PDF</div>
+                        <div>
+                            <div class="file-name">Place Value — Ones, Tens, Hundreds</div>
+                            <div class="file-meta">Retrieval worksheet — recall and apply</div>
+                        </div>
+                    </div>
+                    <a class="download-btn" href="worksheets/grade2/math-place-value.pdf" download>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        Download
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- GRADE 3 -->
+    <section class="grade-section" id="grade-3">
+        <h2 class="grade-header">Grade 3</h2>
+        <p class="grade-desc">Low-effort retrieval activities aligned to standard Grade 3 curriculum.</p>
+
+        <div class="subject-block">
+            <div class="subject-label science"><span class="icon">🔬</span> Science</div>
+            <ul class="file-list">
+                <li class="file-item">
+                    <div class="file-info">
+                        <div class="file-icon science">PDF</div>
+                        <div>
+                            <div class="file-name">Life Cycles of Plants & Animals</div>
+                            <div class="file-meta">Retrieval worksheet — sequence and recall</div>
+                        </div>
+                    </div>
+                    <a class="download-btn" href="worksheets/grade3/science-life-cycles.pdf" download>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        Download
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="subject-block">
+            <div class="subject-label math"><span class="icon">📐</span> Math</div>
+            <ul class="file-list">
+                <li class="file-item">
+                    <div class="file-info">
+                        <div class="file-icon math">PDF</div>
+                        <div>
+                            <div class="file-name">Multiplication Facts — 0 through 10</div>
+                            <div class="file-meta">Retrieval worksheet — timed recall practice</div>
+                        </div>
+                    </div>
+                    <a class="download-btn" href="worksheets/grade3/math-multiplication-facts.pdf" download>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        Download
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- GRADE 4 -->
+    <section class="grade-section" id="grade-4">
+        <h2 class="grade-header">Grade 4</h2>
+        <p class="grade-desc">Low-effort retrieval activities aligned to standard Grade 4 curriculum. These worksheets were used in the original classroom research study.</p>
+
+        <div class="subject-block">
+            <div class="subject-label science"><span class="icon">🔬</span> Science</div>
+            <ul class="file-list">
+                <li class="file-item">
+                    <div class="file-info">
+                        <div class="file-icon science">PDF</div>
+                        <div>
+                            <div class="file-name">Air & Water</div>
+                            <div class="file-meta">Retrieval worksheet — properties and recall</div>
+                        </div>
+                    </div>
+                    <a class="download-btn" href="worksheets/grade4/science-air-water.pdf" download>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        Download
+                    </a>
+                </li>
+                <li class="file-item">
+                    <div class="file-info">
+                        <div class="file-icon science">PDF</div>
+                        <div>
+                            <div class="file-name">Energy — Sources & Transfer</div>
+                            <div class="file-meta">Retrieval worksheet — identify and explain</div>
+                        </div>
+                    </div>
+                    <a class="download-btn" href="worksheets/grade4/science-energy.pdf" download>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        Download
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="subject-block">
+            <div class="subject-label math"><span class="icon">📐</span> Math</div>
+            <ul class="file-list">
+                <li class="file-item">
+                    <div class="file-info">
+                        <div class="file-icon math">PDF</div>
+                        <div>
+                            <div class="file-name">Long Division</div>
+                            <div class="file-meta">Retrieval worksheet — step-by-step recall</div>
+                        </div>
+                    </div>
+                    <a class="download-btn" href="worksheets/grade4/math-long-division.pdf" download>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        Download
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- GRADE 5 -->
+    <section class="grade-section" id="grade-5">
+        <h2 class="grade-header">Grade 5</h2>
+        <p class="grade-desc">Low-effort retrieval activities aligned to standard Grade 5 curriculum.</p>
+
+        <div class="subject-block">
+            <div class="subject-label science"><span class="icon">🔬</span> Science</div>
+            <ul class="file-list">
+                <li class="file-item">
+                    <div class="file-info">
+                        <div class="file-icon science">PDF</div>
+                        <div>
+                            <div class="file-name">Earth's Systems — Water Cycle</div>
+                            <div class="file-meta">Retrieval worksheet — diagram and recall</div>
+                        </div>
+                    </div>
+                    <a class="download-btn" href="worksheets/grade5/science-water-cycle.pdf" download>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        Download
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="subject-block">
+            <div class="subject-label math"><span class="icon">📐</span> Math</div>
+            <ul class="file-list">
+                <li class="file-item">
+                    <div class="file-info">
+                        <div class="file-icon math">PDF</div>
+                        <div>
+                            <div class="file-name">Fractions — Adding & Subtracting</div>
+                            <div class="file-meta">Retrieval worksheet — recall procedures</div>
+                        </div>
+                    </div>
+                    <a class="download-btn" href="worksheets/grade5/math-fractions-add-subtract.pdf" download>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        Download
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </section>
+</main>
+
+<section class="about-bar">
+    <h2>About This Project</h2>
+    <p>These worksheets are built on the retrieval practice framework — one of the most robust findings in cognitive science (Roediger & Karpicke, 2006; Rowland, 2014). Each worksheet is designed as a low-effort, teacher-friendly memory routine that can be embedded directly into classroom instruction. This project grew out of an original classroom study conducted with Grade 4 students in rural South India, validating retrieval practice in a non-Western educational setting.</p>
+</section>
+
+<footer>
+    &copy; 2026 Retrieval Routines. Built on research, free for every classroom.
+</footer>
+
+<script>
+    function showGrade(grade) {
+        // Hide all sections
+        document.querySelectorAll('.grade-section').forEach(s => s.classList.remove('active'));
+        // Deactivate all tabs
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        // Show selected
+        document.getElementById('grade-' + grade).classList.add('active');
+        // Activate tab
+        document.querySelectorAll('.tab-btn')[grade - 1].classList.add('active');
+    }
+</script>
+
+<!--
+╔══════════════════════════════════════════════════════════════╗
+║  HOW TO ADD A NEW WORKSHEET                                  ║
+╠══════════════════════════════════════════════════════════════╣
+║                                                              ║
+║  1. Put your PDF in the right folder:                        ║
+║     worksheets/grade1/  worksheets/grade2/  etc.             ║
+║                                                              ║
+║  2. Find the right grade section in this HTML file            ║
+║     (search for "grade-1", "grade-2", etc.)                  ║
+║                                                              ║
+║  3. Find the right subject (Science or Math)                 ║
+║                                                              ║
+║  4. Copy this block and paste it inside the <ul>:            ║
+║                                                              ║
+║     <li class="file-item">                                   ║
+║       <div class="file-info">                                ║
+║         <div class="file-icon science">PDF</div>             ║
+║         <div>                                                ║
+║           <div class="file-name">YOUR TITLE HERE</div>      ║
+║           <div class="file-meta">Short description</div>    ║
+║         </div>                                               ║
+║       </div>                                                 ║
+║       <a class="download-btn"                                ║
+║          href="worksheets/grade1/your-file.pdf" download>    ║
+║         <svg viewBox="0 0 24 24" fill="none"                 ║
+║           stroke="currentColor" stroke-width="2.5"           ║
+║           stroke-linecap="round" stroke-linejoin="round">   ║
+║           <path d="M21 15v4a2 2 0 0 1-2 2H5a2                ║
+║             2 0 0 1-2-2v-4"/>                                ║
+║           <polyline points="7 10 12 15 17 10"/>              ║
+║           <line x1="12" y1="15" x2="12" y2="3"/>            ║
+║         </svg>                                               ║
+║         Download                                             ║
+║       </a>                                                   ║
+║     </li>                                                    ║
+║                                                              ║
+║  5. For MATH files, change "science" to "math" in:          ║
+║     - file-icon class: "file-icon math"                      ║
+║                                                              ║
+║  6. Update the href to point to your actual PDF path         ║
+║                                                              ║
+║  DEPLOYING TO GITHUB PAGES:                                  ║
+║  1. Create a GitHub repo                                     ║
+║  2. Push this file as index.html                             ║
+║  3. Create worksheets/ folders and add your PDFs             ║
+║  4. Go to Settings > Pages > Source: main branch             ║
+║  5. Your site will be live at username.github.io/reponame    ║
+║                                                              ║
+╚══════════════════════════════════════════════════════════════╝
+-->
+
+</body>
+</html>
